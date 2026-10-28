@@ -16,30 +16,46 @@ Pregunta inicial:
 
 Un lenguaje no es “mejor” en todos los casos. Cada uno ofrece herramientas, bibliotecas y formas de trabajo que resultan más convenientes para ciertos problemas.
 
-| Lenguaje | Usos frecuentes | Idea para relacionarlo con la clase |
-|---|---|---|
-| **Python** | Automatización, análisis de datos, inteligencia artificial, educación y servidores | Sintaxis sencilla y tipado dinámico |
-| **JavaScript** | Interacción en páginas web y aplicaciones web; también servidores con Node.js | Se ejecuta principalmente en navegadores y tiene conversiones automáticas entre tipos |
-| **TypeScript** | Aplicaciones web y proyectos JavaScript grandes | Agrega anotaciones y comprobaciones de tipos al desarrollo; luego se transforma en JavaScript |
-| **C++** | Videojuegos, sistemas operativos, controladores y programas de alto rendimiento | Tipado estático y compilación; permite detectar ciertos problemas antes de ejecutar |
-| **PHP** | Aplicaciones web que se ejecutan en un servidor | Lenguaje de uso frecuente en el desarrollo web del lado del servidor |
+### Videos de interés
+
+- [Tipos de lenguajes de programación](https://www.youtube.com/watch?v=gFMMmi-EYEM)
+- [Compilador e intérprete](https://www.youtube.com/watch?v=H46Z2aIVvqk)
+- [Tipado estático y tipado dinámico](https://www.youtube.com/watch?v=M32Az-IRUQI)
+- [Historia de JavaScript](https://www.youtube.com/watch?v=ZGB_hQiI4ac)
+
+No es necesario ver todos los videos durante la clase. La explicación y los ejemplos permiten trabajar sin conexión.
+
+### Lenguajes y usos frecuentes
+
+| Lenguaje | ¿Compilado o interpretado? | ¿Tipado dinámico o estático? | Usos frecuentes |
+|---|---|---|---|
+| **Python** | Interpretado en su uso habitual; primero puede convertirse a bytecode | Dinámico | Automatización, análisis de datos, inteligencia artificial, educación y servidores |
+| **JavaScript** | Interpretado por el navegador o por NodeJS del lado el Servidor | Dinámico | Interacción en páginas web, aplicaciones web y servidores con Node.js |
+| **TypeScript** | Transformado a JavaScript | Estático | Aplicaciones web y proyectos JavaScript grandes |
+| **C++** | Compilado | Estático | Videojuegos, sistemas operativos, controladores y programas de alto rendimiento |
+| **PHP** | Interpretado por el servidor | Dinámico | Aplicaciones web que se ejecutan en un servidor |
+
+La tabla es una comparación introductoria. En la práctica, los motores y las herramientas combinan interpretación, compilación y optimizaciones.
 
 > **JavaScript en el navegador:** cuando escribimos JavaScript en una página web, el navegador se encarga de leerlo y ejecutarlo. Chrome utiliza un motor llamado **V8** para ejecutar JavaScript. Para esta clase alcanza con conocer esta idea general; no es necesario estudiar la configuración interna de V8.
 
 Para consultar la versión de V8 instalada en Chrome, abrir una pestaña nueva y escribir `chrome://version`. Luego buscar la línea **V8** o **JavaScript engine**.
+
+Para continuar con la depuración en el navegador, realizar la [actividad puente 3-9-2: Depuración de JavaScript con DevTools](3-9-2_Depuracion_JavaScript_DevTools.md).
 
 Para ampliar:
 
 - [Python: usos y aplicaciones](https://www.python.org/about/apps/)
 - [JavaScript — MDN](https://developer.mozilla.org/es/docs/Web/JavaScript)
 - [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html)
+- [V8](https://v8.dev/)
 - [PHP](https://www.php.net/)
 
 ## 2. Conceptos principales
 
 | Concepto | Idea central | Ejemplos orientativos |
 |---|---|---|
-| Compilación | Traducción del código a otra representación antes de ejecutarlo | C++, TypeScript → JavaScript |
+| Compilación | Traducción del código a otra representación antes de ejecutarlo | C++ |
 | Interpretación | Ejecución mediante un intérprete o entorno de ejecución | Python, PHP, JavaScript |
 | Tipado estático | Los tipos se comprueban principalmente antes de ejecutar | C++, TypeScript |
 | Tipado dinámico | Los tipos se comprueban durante la ejecución | Python, JavaScript, PHP |
@@ -125,7 +141,7 @@ console.log(a + b);
 
 ### Caso C — TypeScript Playground
 
-El caso C (y tambien en caso B) se puede pegar directamente en el [TypeScript Playground](https://www.typescriptlang.org/play). El editor debería marca que `"diecisiete"` no puede asignarse a una variable declarada como `number`.
+El caso C (y también el caso B) se puede pegar directamente en el [TypeScript Playground](https://www.typescriptlang.org/play). El editor debería marcar que `"diecisiete"` no puede asignarse a una variable declarada como `number`.
 
 El Playground permite comprobar el código sin instalar TypeScript. Si se trabaja desde VS Code, hay que recordar que VS Code es el editor: para comprobar TypeScript localmente hace falta tener instalado Node.js y el compilador de TypeScript.
 
@@ -139,66 +155,4 @@ Para entregar, escribir también una prueba que permita detectar el error lógic
 
 ---
 
-## Solucionario docente
-
-### Caso A — Python
-
-`valor` contiene una cadena y `cantidad` contiene un entero. Python no permite sumar directamente `str` e `int`, por lo que produce `TypeError` cuando ejecuta el `print`.
-
-Es un **error de tipos** y se detecta durante la ejecución.
-
-Una posible corrección, si se busca sumar valores numéricos, sería:
-
-```python
-print(int(valor) + cantidad)  # 15
-```
-
-### Caso B — JavaScript
-
-JavaScript no produce una excepción. El operador `+`, cuando recibe una cadena, concatena los valores. La salida es:
-
-```text
-105
-```
-
-No es una suma numérica. Es un ejemplo de conversión implícita de tipos, que puede generar resultados inesperados sin que el programa se detenga.
-
-Una comprobación posible sería:
-
-```javascript
-console.assert(Number(a) + b === 15);
-```
-
-### Caso C — TypeScript
-
-`edad` fue declarada con tipo `number`. Por eso la asignación de la cadena `"diecisiete"` es rechazada por el comprobador de TypeScript antes de ejecutar normalmente el programa. El mensaje esperado indica que una cadena no se puede asignar a una variable de tipo `number`.
-
-TypeScript no es un lenguaje que el navegador ejecute directamente: normalmente el código se comprueba y luego se transforma a JavaScript. Si el proyecto está configurado para no emitir código cuando hay errores, no genera el archivo JavaScript; otras configuraciones pueden emitirlo igualmente, pero el error de tipos sigue siendo una señal que debe corregirse.
-
-Es un **error de tipos detectado estáticamente**.
-
-### Caso D — Python
-
-La función devuelve `False` para `18`, aunque la regla indica que una persona puede votar desde los 18 años inclusive. El problema está en que utiliza `edad > 18` en lugar de `edad >= 18`.
-
-Es un **error lógico**: el programa se ejecuta, pero contradice el requisito en un valor límite.
-
-Una prueba adecuada sería:
-
-```python
-assert puede_votar(17) is False
-assert puede_votar(18) is True
-assert puede_votar(19) is True
-```
-
-### Resumen de los tres tipos
-
-| Caso | Resultado | Clasificación | Momento de detección |
-|---|---|---|---|
-| A | No puede sumar `str` e `int` | Error de tipos | Durante la ejecución |
-| B | Muestra `105` en vez de `15` | Comportamiento inesperado por conversión implícita | Al observar el resultado o mediante una prueba |
-| C | TypeScript rechaza la asignación | Error de tipos | Antes de ejecutar, durante la comprobación |
-| D | Devuelve `False` para 18, aunque debería permitir votar | Error lógico | Mediante un caso de prueba del límite |
-
-> **Idea final:** que un programa compile, sea aceptado por el comprobador o se ejecute sin excepciones no demuestra que funcione correctamente. Las pruebas deben comparar el resultado obtenido con el esperado, especialmente en valores límite.
 
