@@ -10,6 +10,10 @@ En este eje aprenderemos a comprobar el comportamiento de un producto, diseñar 
 4. [Caja blanca y assert - Funciones bajo sospecha](3-6_Caja_Blanca_y_Assert.md)
 5. [`assert`: afirmar, comprobar y continuar](3-7_Assert_Afirmar_comprobar_continuar.md)
 6. [Excepciones: cuando el programa no puede continuar](3-8_Excepciones_Cuando_el_programa_no_puede_continuar.md)
+7. [Lenguajes de programación, tipado y errores](3_9_lenguajes_y_tipado.md)
+8. [Actividad puente: depuración de JavaScript con DevTools](3-9-2_Depuracion_JavaScript_DevTools.md)
+9. [Laboratorio de depuración: la tienda bajo investigación](3_10_laboratorio_depuracion.md)
+10. [Testing de seguridad: cuando el software funciona, pero no es seguro](3_11_testing_seguridad.md)
 
 ## Recursos de las clases
 
@@ -20,6 +24,8 @@ En este eje aprenderemos a comprobar el comportamiento de un producto, diseñar 
 - [Actividad individual 3-7 para imprimir](recursos/3-7_Actividad_individual_assert.pdf)
 - [Práctica 3-8: Selector de misiones](practicas/practica_3_8_excepciones.py)
 - [Desafío interactivo 3-8: ¿qué ocurre?](recursos/3-8_Desafio_excepciones.html)
+- [Código de partida 3.10: tienda con errores](practicas/tienda_buggy.py)
+- [Práctica 3-9-2: HTML y JavaScript con un error](practicas/3-9-2_devtools.html)
 
 ## Evidencias de trabajo
 

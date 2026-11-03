@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Misión: desbloquear el laboratorio</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    button { margin: 0.25rem; padding: 0.5rem 0.8rem; cursor: pointer; }
+    #estado { padding: 0.8rem; background: #eef4ff; }
+    #panel { padding: 1rem; background: #fff4cc; }
+  </style>
+</head>
+<body>
+  <h1>🔐 Misión: desbloquear el laboratorio</h1>
+  <p>Resolvé las tres pruebas. Con 20 puntos o más, el panel debería desbloquearse.</p>
+
+  <div id="estado">
+    <strong>Ronda:</strong> <span id="ronda">1</span>/3
+    · <strong>Puntaje:</strong> <span id="puntaje">0</span>
+  </div>
+
+  <h2 id="pregunta"></h2>
+  <div id="opciones"></div>
+  <p id="mensaje"></p>
+  <div id="panel">Panel bloqueado.</div>
+
+  <script>
+    // Datos del juego: un arreglo de objetos, uno por cada prueba.
+    const pruebas = [
+      {
+        // Cada objeto reúne la pregunta, sus opciones y la respuesta correcta.
+        pregunta: "¿Qué herramienta pausa el programa en una línea?",
+        // Arreglo de textos con las opciones posibles.
+        opciones: ["Un breakpoint", "Un comentario", "Un archivo HTML"],
+        // Índice de la opción correcta; comienza en 0.
+        correcta: 0
+      },
+      {
+        pregunta: "¿Qué muestra principalmente console.log()?",
+        opciones: ["Un valor en la consola", "Un breakpoint", "Una página nueva"],
+        correcta: 0
+      },
+      {
+        pregunta: "¿Qué pestaña permite colocar breakpoints en el código?",
+        opciones: ["Elements", "Sources", "History"],
+        correcta: 1
+      }
+    ];
+
+    // Estado del juego: ronda actual y puntaje acumulado.
+    let ronda = 0;
+    let puntaje = 0;
+
+    // Muestra en la página la prueba correspondiente a la ronda actual.
+    function mostrarPrueba() {
+      const prueba = pruebas[ronda];
+      document.querySelector("#ronda").textContent = ronda + 1;
+      document.querySelector("#puntaje").textContent = puntaje;
+      document.querySelector("#pregunta").textContent = prueba.pregunta;
+
+      const opciones = document.querySelector("#opciones");
+      opciones.innerHTML = "";
+
+      // Crea un botón para cada opción y le asocia una respuesta.
+      prueba.opciones.forEach((texto, indice) => {
+        const boton = document.createElement("button");
+        boton.textContent = texto;
+        boton.addEventListener("click", () => responder(indice));
+        opciones.appendChild(boton);
+      });
+    }
+
+    // Comprueba la respuesta, actualiza el puntaje y avanza la ronda.
+    function responder(indiceElegido) {
+      const prueba = pruebas[ronda];
+      const esCorrecta = indiceElegido === prueba.correcta;
+
+      if (esCorrecta) {
+        puntaje += 10;
+        document.querySelector("#mensaje").textContent = "Correcto: +10 puntos";
+      } else {
+        document.querySelector("#mensaje").textContent = "Respuesta incorrecta: +0 puntos";
+      }
+
+      ronda += 1;
+
+      // Si quedan pruebas, muestra la siguiente; si no, decide el resultado.
+      if (ronda < pruebas.length) {
+        mostrarPrueba();
+      } else {
+        document.querySelector("#opciones").innerHTML = "";
+        document.querySelector("#ronda").textContent = ronda;
+        document.querySelector("#puntaje").textContent = puntaje;
+
+        // La regla exige 20 puntos o más para desbloquear el panel.
+        if (puntaje > 20) {
+          document.querySelector("#panel").textContent = "✅ Panel desbloqueado";
+        } else {
+          document.querySelector("#panel").textContent = "🔒 Panel bloqueado";
+        }
+      }
+    }
+
+    // Inicia la primera ronda cuando se carga la página.
+    mostrarPrueba();
+  </script>
+</body>
+</html>
