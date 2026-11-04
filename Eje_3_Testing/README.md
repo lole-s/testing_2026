@@ -32,3 +32,32 @@ En este eje aprenderemos a comprobar el comportamiento de un producto, diseñar 
 Durante el eje conservaremos requisitos, casos de prueba, resultados, reportes, capturas, hipótesis, correcciones, pruebas automatizadas e historial de cambios.
 
 La meta no es solamente encontrar errores: es aprender a obtener evidencia, comunicarla y usarla para mejorar un producto.
+
+
+## TEMAS EVA_2
+
+#### 2026-11-19 EVA 2 · 2026-11-26 REC-EVA 2
+
+*Fechas tentativas.*
+
+#### TEMAS
+
+- Testing de software: propósito, importancia y diferencia entre testing y depuración.
+- Requisitos y casos de prueba:
+  - resultado esperado y resultado obtenido;
+  - entradas normales, valores límite y entradas inválidas;
+  - registro de evidencias y comunicación de fallas.
+- Tipos de pruebas:
+  - funcionales y no funcionales;
+  - manuales y automatizadas;
+  - de integración y de sistema;
+  - caja negra y caja blanca.
+- Errores y depuración:
+  - errores de tipos, errores durante la ejecución y errores lógicos;
+  - excepciones frecuentes en Python y uso básico de `try/except`;
+  - `assert` como comprobación de una expectativa, sin abordar frameworks de pruebas unitarias;
+  - `print()`, breakpoints, `pdb`, VS Code y DevTools.
+- Lenguajes de programación:
+  - compilación e interpretación;
+  - tipado estático y dinámico;
+  - ejemplos con Python, JavaScript y TypeScript.
