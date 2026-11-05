@@ -10,7 +10,7 @@
 ## Video de interés
 
 - [Técnicas de depuración (debugging) en Python](https://www.youtube.com/watch?v=XTzUluo1e2o)
-- [Debugging en Python con VS Code](https://www.youtube.com/watch?v=9iZk-fxWjS4)
+- [Debugging en Python con VS Code](https://www.youtube.com/watch?v=VL5xJmdAHes)
 
 Los videos son complementarios. La actividad puede realizarse con las instrucciones y el código de la práctica.
 
