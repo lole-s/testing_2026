@@ -13,7 +13,8 @@ En este eje aprenderemos a comprobar el comportamiento de un producto, diseñar 
 7. [Lenguajes de programación, tipado y errores](3_9_lenguajes_y_tipado.md)
 8. [Actividad puente: depuración de JavaScript con DevTools](3-9-2_Depuracion_JavaScript_DevTools.md)
 9. [Laboratorio de depuración: la tienda bajo investigación](3_10_laboratorio_depuracion.md)
-10. [Testing de seguridad: cuando el software funciona, pero no es seguro](3_11_testing_seguridad.md)
+10. [Testing de seguridad: casos reales de ransomware](3-11_testing_seguridad.md)
+11. [Inteligencia artificial: ver, discutir y pensar](3-12_inteligencia_artificial.md)
 
 ## Recursos de las clases
 
