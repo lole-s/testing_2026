@@ -54,6 +54,6 @@ Agregá asserts para los casos de tu tabla. Ejecutá python pruebas.py. Si apare
 Imaginá que la boletería funciona en una web alojada en un servidor con IP 192.168.1.35 y puerto 8000. Escribí la URL HTTP y dibujá el recorrido de una solicitud y su respuesta. Identificá cliente, servidor, IP, puerto y HTTP. Explicá si un ping exitoso demuestra que el cálculo del precio es correcto.
 
 ## 5. Entrega y defensa
-Mostrá los archivos, git log --oneline y la ejecución de pruebas.py. Explicá un caso límite, un defecto y su corrección. No hace falta crear una web real ni instalar frameworks.
+Mostrá los archivos, git log --oneline y la ejecución de pruebas.py. Explicá un caso límite, un defecto y su corrección. 
 
 **Evaluación:** Git y documentación (2), casos de prueba (2), diagnóstico (2), corrección y asserts (2), redes (1), defensa (1).
