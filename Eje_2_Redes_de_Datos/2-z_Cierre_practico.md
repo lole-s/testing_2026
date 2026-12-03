@@ -22,9 +22,8 @@ En la terminal ejecutá `python -m http.server 8000 --bind 127.0.0.1` (si python
 En el navegador ingresá http://127.0.0.1:8000. Observá también el registro en la terminal. Identificá protocolo, IP y puerto. ¿Qué programa es el cliente y cuál el servidor?
 
 ## 3. Diagnosticar una falla
-Probá http://127.0.0.1:8001. Si ese puerto estuviera ocupado por otro servicio, usá otro puerto libre distinto de 8000. ¿Qué sucede? Volvé a la URL correcta. Detené el servidor con Ctrl+C y recargá la página con Ctrl+F5. ¿Qué sucede ahora? Explicá por qué un ping exitoso no garantiza que HTTP funcione.
+Probá http://127.0.0.1:8001. Si no hay ningún servicio escuchando en ese puerto, el navegador debe informar que no se puede establecer la conexión. Si el puerto estuviera ocupado por otro servicio, la respuesta podría corresponder a ese otro servicio; en ese caso, usá otro puerto libre distinto de 8000 para la prueba. ¿Qué sucede? Volvé a la URL correcta. Detené el servidor con Ctrl+C y recargá la página con Ctrl+F5. ¿Qué sucede ahora? Explicá por qué un ping exitoso no garantiza que HTTP funcione.
 
 ## 4. Entrega
 En una hoja o archivo registrá los datos del punto 1, las dos URL, los resultados y un dibujo sencillo navegador → servidor → navegador. Aclaración: ambos programas están en la misma PC; el tráfico local no necesita salir al router. Mostrá al docente el funcionamiento antes de detener el servidor.
 
-**Evaluación:** identificación de red (3), servidor y URL (3), diagnóstico (3), explicación (1).

@@ -33,15 +33,17 @@ git add programa.py
 git commit -m "Agrego edad"
 git branch
 ```
-Anotá el nombre de la rama actual.
+Anotá el nombre de la rama actual. Según la configuración de Git, puede llamarse `main` o `master`.
 
 ## 4. Experimentar en otra rama
 ```bash
 git switch -c prueba
 ```
-Modificá el saludo para que diga "Bienvenido a PROA". Probalo y registrá el cambio con git add y git commit. Volvé a la rama original con `git switch NOMBRE` (reemplazá NOMBRE por el nombre anotado). Ejecutá el programa nuevamente. ¿Qué saludo aparece? Usá `git log --oneline --all --graph`.
+Modificá el saludo para que diga "Bienvenido a PROA". Probalo y registrá el cambio con git add y git commit. Volvé a la rama original con `git switch NOMBRE` (reemplazá `NOMBRE` por `main` o `master`, según el nombre anotado). Ejecutá el programa nuevamente. ¿Qué saludo aparece? Usá `git log --oneline --all --graph`.
+
+Al volver a la rama original debe aparecer el saludo de esa rama. El cambio realizado en `prueba` no aparece allí porque pertenece únicamente a la rama `prueba`.
 
 ## 5. Entrega
 Mostrá al docente el README, las dos ramas y los tres commits. Explicá qué diferencia hay entre guardar, agregar al staging y hacer commit. Si tenés GitHub configurado, opcionalmente publicá el repositorio propio desde VS Code.
 
-**Evaluación:** organización y Markdown (2), commits (3), rama e historial (3), explicación (2).
+
